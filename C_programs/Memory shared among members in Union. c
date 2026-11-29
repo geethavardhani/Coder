@@ -1,0 +1,14 @@
+#include <stdio.h>
+union Test
+{
+int x;
+char c;
+};
+int main(void)
+{
+union Test t;
+t.x = 65;
+printf("t.x = %d, t.c = %c\n", t.x, t.c); /* c reads the first byte of x */
+printf("sizeof(t) = %d\n", (int)sizeof(t)); /* 4, not 4 + 1 */
+return 0;
+}

@@ -1,0 +1,15 @@
+#include <stdio.h>
+/* Sum of a[i] .. a[n-1]; i moves one step toward n on every call */
+int sum(int a[], int i, int n)
+{
+if (i == n) /* base case: index went past the last element */
+return 0;
+return a[i] + sum(a, i + 1, n); /* current element + sum of the rest */
+}
+int main(void)
+{
+int a[] = {4, 7, 1, 8};
+int n = sizeof(a) / sizeof(a[0]);
+printf("Sum = %d\n", sum(a, 0, n));
+return 0;
+}

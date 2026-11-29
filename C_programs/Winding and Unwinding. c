@@ -1,0 +1,17 @@
+#include <stdio.h>
+void show(int n)
+{
+if (n == 0) /* base case */
+{
+printf("Base case reached (n = 0)\n");
+return;
+}
+printf("Winding : called with n = %d\n", n);
+show(n - 1); /* recursive call */
+printf("Unwinding: back in n = %d\n", n);
+}
+int main(void)
+{
+show(3);
+return 0;
+}
